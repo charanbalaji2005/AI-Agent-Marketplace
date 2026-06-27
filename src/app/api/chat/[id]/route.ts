@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import Groq from "groq-sdk";
 
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
+  apiKey: process.env.GROQ_API_KEY || "dummy-key-for-build",
 });
 
 export async function GET(

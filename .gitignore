@@ -37,10 +37,3 @@ coverage
 
 # Build output
 dist
-
-# Prisma generated client
-/src/generated/client
-
-# Hardhat
-/artifacts
-/cache
