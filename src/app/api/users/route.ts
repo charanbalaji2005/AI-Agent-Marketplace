@@ -57,11 +57,11 @@ export async function GET(req: NextRequest) {
       select: { price: true },
     });
 
-    const totalSalesAmount = completedOrders.reduce((sum, o) => sum + o.price, 0);
+    const totalSalesAmount = completedOrders.reduce((sum: number, o: any) => sum + o.price, 0);
     const revenueAmount = totalSalesAmount * 0.95; // 5% platform commission
 
     // Calculate tasks completed
-    const tasksCompleted = user.agents.reduce((sum, a) => sum + a.totalOrders, 0);
+    const tasksCompleted = user.agents.reduce((sum: number, a: any) => sum + a.totalOrders, 0);
 
     // Calculate reviews count
     const reviewsCount = await prisma.review.count({
@@ -103,7 +103,7 @@ export async function GET(req: NextRequest) {
         reviewsCount,
       },
       reviewsList,
-      purchasedAgents: purchasedOrders.map(o => o.agent),
+      purchasedAgents: purchasedOrders.map((o: any) => o.agent),
     });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });

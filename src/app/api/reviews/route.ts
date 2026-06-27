@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
       where: { agentId: order.agentId },
       select: { rating: true },
     });
-    const avgRating = allReviews.reduce((s, r) => s + r.rating, 0) / allReviews.length;
+    const avgRating = allReviews.reduce((s: number, r: any) => s + r.rating, 0) / allReviews.length;
 
     await prisma.agent.update({
       where: { id: order.agentId },

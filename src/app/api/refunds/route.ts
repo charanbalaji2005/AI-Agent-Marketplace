@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
           include: { history: { orderBy: { createdAt: "asc" } } },
         });
         if (chatSession) {
-          finalConversationHistory = JSON.stringify(chatSession.history.map(h => ({
+          finalConversationHistory = JSON.stringify(chatSession.history.map((h: any) => ({
             sender: h.sender,
             content: h.content,
             createdAt: h.createdAt
@@ -140,14 +140,14 @@ export async function POST(req: NextRequest) {
       const apiKeys = await prisma.apiKey.findMany({
         where: { agentId: order.agentId, userId: user.id },
       });
-      const apiKeyIds = apiKeys.map(k => k.id);
+      const apiKeyIds = apiKeys.map((k: any) => k.id);
       if (apiKeyIds.length > 0) {
         const apiLogs = await prisma.apiUsageLog.findMany({
           where: { apiKeyId: { in: apiKeyIds } },
           orderBy: { createdAt: "desc" },
           take: 50,
         });
-        apiUsageSnapshot = JSON.stringify(apiLogs.map(l => ({
+        apiUsageSnapshot = JSON.stringify(apiLogs.map((l: any) => ({
           endpoint: l.endpoint,
           responseTime: l.responseTime,
           tokensUsed: l.tokensUsed,

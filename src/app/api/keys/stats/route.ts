@@ -27,13 +27,13 @@ export async function GET(req: NextRequest) {
     });
 
     const totalRequests = logs.length;
-    const tokensUsed = logs.reduce((sum, log) => sum + log.tokensUsed, 0);
+    const tokensUsed = logs.reduce((sum: number, log: any) => sum + log.tokensUsed, 0);
     const avgResponseTime =
       totalRequests > 0
-        ? logs.reduce((sum, log) => sum + log.responseTime, 0) / totalRequests
+        ? logs.reduce((sum: number, log: any) => sum + log.responseTime, 0) / totalRequests
         : 0;
 
-    const errors = logs.filter((log) => log.status === "ERROR").length;
+    const errors = logs.filter((log: any) => log.status === "ERROR").length;
 
     // Remaining session time in seconds
     const remainingTime = Math.max(

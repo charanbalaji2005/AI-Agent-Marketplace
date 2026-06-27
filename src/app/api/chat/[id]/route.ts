@@ -128,7 +128,7 @@ Always provide clear, thorough, and formatted markdown responses.`;
 
     const groqMessages: any[] = [
       { role: "system", content: systemPrompt },
-      ...history.map((msg) => ({
+      ...history.map((msg: any) => ({
         role: msg.sender === "USER" ? "user" : "assistant",
         content: msg.content,
       })),
